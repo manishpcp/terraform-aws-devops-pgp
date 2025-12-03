@@ -1,0 +1,110 @@
+# ============================
+# Terraform
+# ============================
+
+# Local Terraform state
+terraform.tfstate
+terraform.tfstate.backup
+
+# Any state inside submodules
+**/*.tfstate
+**/*.tfstate.backup
+**/terraform.tfstate
+**/terraform.tfstate.backup
+
+# Crash logs
+crash.log
+**/crash.log
+
+# Local-only override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# .terraform directory
+.terraform/
+.terraform.lock.hcl
+
+# Sensitive variable files
+*.tfvars
+*.tfvars.json
+**/*.tfvars
+**/*.tfvars.json
+
+# Plan files
+*.tfplan
+*.plan
+
+# ============================
+# Kubernetes Files
+# ============================
+
+# kubeconfig artifacts
+kubeconfig
+.kube/
+*.kubeconfig
+**/*.kubeconfig
+
+# kubectl cache
+.kubectl/
+
+# ============================
+# User Data & Scripts (optional)
+# ============================
+
+# Uncomment if generated dynamically:
+# ec2-userdata.sh
+# **/ec2-userdata.sh
+
+# Shell logs
+*.log
+
+# ============================
+# AWS CLI Credentials
+# ============================
+
+# Never commit credentials files
+.aws/
+.aws/credentials
+.aws/config
+
+# ============================
+# Python (if using)
+# ============================
+
+__pycache__/
+*.pyc
+
+# ============================
+# Node (if using terragrunt with hooks)
+# ============================
+
+node_modules/
+package-lock.json
+
+# ============================
+# IDE / Editor files
+# ============================
+
+# VSCode
+.vscode/
+.history/
+
+# IntelliJ / JetBrains
+.idea/
+*.iml
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# ============================
+# Misc
+# ============================
+
+*.bak
+*.tmp
+~*

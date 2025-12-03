@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aws-devops-pgp
+  labels:
+    app: aws-devops-pgp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aws-devops-pgp
+  template:
+    metadata:
+      labels:
+        app: aws-devops-pgp
+    spec:
+      containers:
+        - name: aws-devops-pgp
+          image: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/aws-devops-pgp:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          env:
+            # DB config (your app/config.py must read these)
+            - name: DB_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: host
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: username
+            - name: DB_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: password
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: name
+            # Optional: if your app needs to call itself or be probed
+            - name: FLASK_ENV
+              value: "production"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            initialDelaySeconds: 30
+            periodSeconds: 20

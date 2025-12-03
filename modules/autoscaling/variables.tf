@@ -1,0 +1,9 @@
+variable "project_name"        { type = string }
+variable "vpc_id"              { type = string }
+variable "private_app_subnets" { type = list(string) }
+variable "alb_tg_arn"          { type = string }
+variable "instance_type"       { type = string }
+variable "desired_capacity"    { type = number }
+variable "max_capacity"        { type = number }
+variable "s3_artifacts_bucket" { type = string }
+variable "common_tags"         { type = map(string) }

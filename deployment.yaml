@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aws-devops-pgp
+  labels:
+    app: aws-devops-pgp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aws-devops-pgp
+  template:
+    metadata:
+      labels:
+        app: aws-devops-pgp
+    spec:
+      containers:
+        - name: aws-devops-pgp
+          image: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/aws-devops-pgp:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          env:
+            - name: DB_HOST
+              value: "<your-rds-endpoint>"
+            - name: DB_USER
+              value: "admin"
+            - name: DB_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: password
+            - name: DB_NAME
+              value: "mydb"
